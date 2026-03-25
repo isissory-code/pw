@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azul Cielo | Belleza y Estilo</title>
+    <style>
+        /* --- VARIABLES DE COLOR --- */
+        :root {
+            --azul-cielo: #87CEEB;
+            --azul-claro: #F0F8FF;
+            --azul-oscuro: #4682B4;
+            --blanco: #ffffff;
+            --texto: #333333;
+            --gris-suave: #f9f9f9;
+        }
+
+        /* --- ESTILOS GENERALES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: var(--gris-suave);
+            color: var(--texto);
+            line-height: 1.6;
+        }
+        a { text-decoration: none; color: inherit; }
+        
+        /* --- NAVEGACIÓN --- */
+        header {
+            background-color: var(--blanco);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--azul-oscuro);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+        .nav-links a {
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover {
+            color: var(--azul-cielo);
+        }
+
+        /* --- SECCIÓN HERO (PORTADA) --- */
+        .hero {
+            background: linear-gradient(135deg, var(--azul-claro) 0%, var(--azul-cielo) 100%);
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--azul-oscuro);
+        }
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+        }
+
+        /* --- SECCIÓN DE PRODUCTOS --- */
+        .productos-section {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 5%;
+        }
+        .filtros {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .btn-filtro {
+            background-color: var(--blanco);
+            border: 2px solid var(--azul-cielo);
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            color: var(--azul-oscuro);
+            transition: all 0.3s;
+        }
+        .btn-filtro.activo, .btn-filtro:hover {
+            background-color: var(--azul-cielo);
+            color: var(--blanco);
+        }
+        .grid-productos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .tarjeta-producto {
+            background: var(--blanco);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            text-align: center;
+            padding-bottom: 1.5rem;
+        }
+        .tarjeta-producto:hover {
+            transform: translateY(-5px);
+        }
+        .img-placeholder {
+            width: 100%;
+            height: 200px;
+            background-color: var(--azul-claro);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--azul-oscuro);
+            font-style: italic;
+        }
+        .etiqueta {
+            display: inline-block;
+            background: var(--azul-oscuro);
+            color: white;
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+        .etiqueta.artesanal { background: #e88b8b; }
+        .etiqueta.importado { background: #8b8be8; }
+        
+        .info-producto {
+            padding: 0 1rem;
+        }
+        .info-producto h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        .precio {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--azul-oscuro);
+            margin-bottom: 1rem;
+        }
+        .btn-comprar {
+            background-color: var(--azul-cielo);
+            color: var(--blanco);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .btn-comprar:hover {
+            background-color: var(--azul-oscuro);
+        }
+
+        /* --- SECCIÓN NOSOTROS (IDENTIDAD) --- */
+        .nosotros {
+            background-color: var(--blanco);
+            padding: 4rem 5%;
+            text-align: center;
+            margin-top: 3rem;
+        }
+        .nosotros h2 {
+            color: var(--azul-oscuro);
+            margin-bottom: 1rem;
+        }
+        .grid-nosotros {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            margin: 2rem auto 0;
+        }
+        .tarjeta-valor {
+            background: var(--azul-claro);
+            padding: 2rem;
+            border-radius: 10px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--azul-oscuro);
+            color: var(--blanco);
+            text-align: center;
+            padding: 2rem;
+            margin-top: auto;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">☁️ Azul Cielo</div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#tienda">Tienda</a></li>
+                <li><a href="#nosotros">Nuestra Esencia</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="inicio">
+        <h1>Belleza sin límites, tan inmensa como el cielo</h1>
+        <p>Descubre nuestra selección de maquillaje exclusivo para dama y accesorios para el cabello para mujeres y niñas. Lo mejor del mundo y lo hecho a mano, en un solo lugar.</p>
+    </section>
+
+    <section class="productos-section" id="tienda">
+        <div class="filtros">
+            <button class="btn-filtro activo" onclick="filtrar('todos')">Todos</button>
+            <button class="btn-filtro" onclick="filtrar('maquillaje')">Maquillaje (Damas)</button>
+            <button class="btn-filtro" onclick="filtrar('accesorios')">Accesorios (Damas y Niñas)</button>
+        </div>
+
+        <div class="grid-productos" id="contenedor-productos">
+            </div>
+    </section>
+
+    <section class="nosotros" id="nosotros">
+        <h2>La Esencia de Azul Cielo</h2>
+        <p>Creemos en resaltar la luz y la belleza auténtica que llevas dentro.</p>
+        
+        <div class="grid-nosotros">
+            <div class="tarjeta-valor">
+                <h3>Misión</h3>
+                <p>Fusionar la excelencia de productos importados con la dedicación de lo elaborado a mano para ofrecerte estilo y cuidado personal inigualable.</p>
+            </div>
+            <div class="tarjeta-valor">
+                <h3>Visión</h3>
+                <p>Ser tu horizonte de referencia en belleza, inspirando confianza, frescura y libertad en cada etapa de tu vida.</p>
+            </div>
+            <div class="tarjeta-valor">
+                <h3>Lo que nos define</h3>
+                <p>Autenticidad en cada producto, inclusión para damas y niñas, y la garantía de calidad ya sea artesanal o importado.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Azul Cielo. Todos los derechos reservados.</p>
+        <p>Pasto, Nariño, Colombia.</p>
+    </footer>
+
+    <script>
+        // Base de datos simulada de productos
+        const productos = [
+            { id: 1, nombre: "Paleta de Sombras Nude", categoria: "maquillaje", tipo: "importado", precio: "$45.000", img: "Imagen Sombra" },
+            { id: 2, nombre: "Bálsamo Labial Hidratante", categoria: "maquillaje", tipo: "artesanal", precio: "$15.000", img: "Imagen Bálsamo" },
+            { id: 3, nombre: "Diadema Perlada Elegante", categoria: "accesorios", tipo: "importado", precio: "$25.000", img: "Imagen Diadema (Dama)" },
+            { id: 4, nombre: "Set de Moños Escolares", categoria: "accesorios", tipo: "artesanal", precio: "$18.000", img: "Imagen Moños (Niña)" },
+            { id: 5, nombre: "Base Líquida Cobertura Media", categoria: "maquillaje", tipo: "importado", precio: "$60.000", img: "Imagen Base" },
+            { id: 6, nombre: "Pinzas Decoradas Flores", categoria: "accesorios", tipo: "artesanal", precio: "$12.000", img: "Imagen Pinzas (Niña/Dama)" }
+        ];
+
+        const contenedor = document.getElementById('contenedor-productos');
+
+        // Función para renderizar los productos
+        function mostrarProductos(filtro) {
+            contenedor.innerHTML = ''; // Limpiar contenedor
+            
+            const productosFiltrados = filtro === 'todos' 
+                ? productos 
+                : productos.filter(p => p.categoria === filtro);
+
+            productosFiltrados.forEach(prod => {
+                const claseEtiqueta = prod.tipo === 'artesanal' ? 'artesanal' : 'importado';
+                const textoEtiqueta = prod.tipo === 'artesanal' ? 'Hecho a Mano 👐' : 'Importado ✈️';
+
+                const html = `
+                    <div class="tarjeta-producto">
+                        <div class="img-placeholder">${prod.img}</div>
+                        <div class="info-producto">
+                            <span class="etiqueta ${claseEtiqueta}">${textoEtiqueta}</span>
+                            <h3>${prod.nombre}</h3>
+                            <div class="precio">${prod.precio}</div>
+                            <button class="btn-comprar" onclick="alert('Añadido al carrito: ${prod.nombre}')">Agregar al Carrito</button>
+                        </div>
+                    </div>
+                `;
+                contenedor.innerHTML += html;
+            });
+        }
+
+        // Función para manejar los botones de filtro
+        function filtrar(categoria) {
+            // Actualizar clase activa en los botones
+            const botones = document.querySelectorAll('.btn-filtro');
+            botones.forEach(btn => btn.classList.remove('activo'));
+            event.target.classList.add('activo');
+
+            // Mostrar los productos correspondientes
+            mostrarProductos(categoria);
+        }
+
+        // Cargar todos los productos al iniciar la página
+        window.onload = () => mostrarProductos('todos');
+    </script>
+</body>
+</html>
